@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MovieShowcase.Test/MovieShowcase.Test.csproj" />
+  <Project Path="MovieShowcase/MovieShowcase.csproj" />
+</Solution>
