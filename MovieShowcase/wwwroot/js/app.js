@@ -1,11 +1,16 @@
 import { state, isValidSeed, randomSeed } from './state.js';
 import { getLocales, getMovies } from './api.js';
 import { showRows } from './table.js';
+import { createGallery } from './gallery.js';
 
 const pageSize = 10;
 const byId = id => document.getElementById(id);
 let request;
 let timer;
+
+const gallery = createGallery(byId('gallery'), byId('more'), visible => {
+    byId('error').hidden = !visible;
+});
 
 async function load() {
     request?.abort();
@@ -26,7 +31,21 @@ async function load() {
 function change(values) {
     Object.assign(state, values, { page: 1 });
     clearTimeout(timer);
-    timer = setTimeout(load, 300);
+    timer = setTimeout(reload, 300);
+}
+
+function reload() {
+    load();
+    gallery.reset();
+}
+
+function show(view) {
+    const isGallery = view === 'gallery';
+    byId('table-view').hidden = isGallery;
+    byId('gallery-view').hidden = !isGallery;
+    byId('show-table').classList.toggle('active', !isGallery);
+    byId('show-gallery').classList.toggle('active', isGallery);
+    window.scrollTo(0, 0);
 }
 
 function goTo(page) {
@@ -101,6 +120,9 @@ byId('reviews').addEventListener('input', event => {
     }
 });
 
+byId('show-table').addEventListener('click', () => show('table'));
+byId('show-gallery').addEventListener('click', () => show('gallery'));
+
 async function start() {
     const locales = await getLocales();
     byId('locale').replaceChildren(...locales.map(locale => new Option(locale.name, locale.code)));
@@ -111,7 +133,7 @@ async function start() {
     byId('likes-value').textContent = state.likes.toFixed(1);
     byId('reviews').value = state.reviews;
 
-    await load();
+    reload();
 }
 
 start();

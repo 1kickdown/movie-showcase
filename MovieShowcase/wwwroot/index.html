@@ -31,7 +31,7 @@
       </div>
       <div class="btn-group ms-auto" role="group" aria-label="View">
         <button class="btn btn-outline-primary active" id="show-table" type="button">Table</button>
-        <button class="btn btn-outline-primary" id="show-gallery" type="button" disabled>Gallery</button>
+        <button class="btn btn-outline-primary" id="show-gallery" type="button">Gallery</button>
       </div>
     </div>
   </header>
@@ -55,6 +55,11 @@
       <nav aria-label="Pages">
         <ul class="pagination justify-content-center" id="pages"></ul>
       </nav>
+    </section>
+
+    <section id="gallery-view" hidden>
+      <div class="gallery" id="gallery"></div>
+      <div class="text-center text-body-secondary py-3" id="more">Loading…</div>
     </section>
   </main>
 

@@ -21,7 +21,7 @@ function createReview(review) {
     return figure;
 }
 
-function element(tag, className, text) {
+export function element(tag, className, text) {
     const node = document.createElement(tag);
     node.className = className;
     if (text !== undefined) {
