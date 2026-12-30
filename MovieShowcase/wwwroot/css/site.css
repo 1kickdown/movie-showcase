@@ -1,4 +1,4 @@
-/* Wide enough for all 20 digits of the largest seed. */
+
 .seed {
     width: 17rem;
 }
@@ -15,4 +15,16 @@
 
 .pagination .page-link {
     min-width: 2.75rem;
+}
+
+.movie-row {
+    cursor: pointer;
+}
+
+.movie-row td:first-child::before {
+    content: '▸ ';
+}
+
+.movie-row[aria-expanded="true"] td:first-child::before {
+    content: '▾ ';
 }
