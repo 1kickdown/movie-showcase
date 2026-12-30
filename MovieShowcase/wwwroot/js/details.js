@@ -1,12 +1,7 @@
 export function createDetails(movie){
     const box = element('div', 'py-2 px-md-4');
     
-    if (movie.reviews.length > 0){
-        const reviews = movie.reviews.map(createReview);
-    }
-    else{
-        const reviews = [element('p', 'text-body-secondary', 'No reviews yet.')];
-    }
+    const reviews = movie.reviews.length > 0 ? movie.reviews.map(createReview) : [element('p', 'text-body-secondary', 'No reviews yet.')];
 
     box.append(
         element('h2', 'h5 mb-1', movie.title),
