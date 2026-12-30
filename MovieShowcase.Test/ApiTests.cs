@@ -10,8 +10,8 @@ public class ApiTests(WebApplicationFactory<Program> factory) : IClassFixture<We
 {
     private readonly HttpClient _client = factory.CreateClient();
 
-    private static string Url(string locale = "en-US", string seed = "42", long page = 1, int size = 10, string likes = "3.7") => $"/api/movies?locale={locale}&seed={seed}&page={page}&size={size}&likes={likes}&reviews=2";
-
+    private static string Url(string locale = "en-US", string seed = "42", long page = 1, int size = 10, string likes = "3.7", string reviews = "2") =>
+        $"/api/movies?locale={locale}&seed={seed}&page={page}&size={size}&likes={likes}&reviews={reviews}";
     private async Task<JsonElement[]> Movies(string url)
     {
         var body = await _client.GetFromJsonAsync<JsonElement>(url);
@@ -93,5 +93,25 @@ public class ApiTests(WebApplicationFactory<Program> factory) : IClassFixture<We
         var response = await client.GetAsync(Url(likes: "3.7"));
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Trailer_DoesNotDependOnLikesAndReviews()
+    {
+        var quiet = (await Movies(Url(likes: "0", reviews: "0")))[0];
+        var loud = (await Movies(Url(likes: "10", reviews: "10")))[0];
+
+        Assert.Equal(quiet.GetProperty("trailer").GetRawText(), loud.GetProperty("trailer").GetRawText());
+    }
+
+    [Fact]
+    public async Task TrailerClip_IsServed()
+    {
+        var movie = (await Movies(Url()))[0];
+        var file = movie.GetProperty("trailer").GetProperty("shots")[0].GetProperty("file").GetString();
+
+        var response = await _client.GetAsync("/" + file);
+
+        Assert.Equal("video/mp4", response.Content.Headers.ContentType?.MediaType);
     }
 }
