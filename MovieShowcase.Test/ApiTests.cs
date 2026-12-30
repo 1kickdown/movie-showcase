@@ -114,4 +114,12 @@ public class ApiTests(WebApplicationFactory<Program> factory) : IClassFixture<We
 
         Assert.Equal("video/mp4", response.Content.Headers.ContentType?.MediaType);
     }
+
+    [Fact]
+    public async Task Root_ServesThePage()
+    {
+        var response = await _client.GetAsync("/");
+
+        Assert.Equal("text/html", response.Content.Headers.ContentType?.MediaType);
+    }
 }

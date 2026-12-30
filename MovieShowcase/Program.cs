@@ -7,6 +7,7 @@ var data = Path.Combine(app.Environment.ContentRootPath, "data");
 var locales = new LocaleCatalog(Path.Combine(data, "locales"));
 var clips = new ClipCatalog(Path.Combine(data, "clips.json"));
 
+app.UseDefaultFiles();
 app.UseStaticFiles();
 
 app.MapGet("/api/locales", () => locales.All.Select(locale => new { locale.Code, locale.Name }));

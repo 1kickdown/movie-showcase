@@ -1,0 +1,18 @@
+/* Wide enough for all 20 digits of the largest seed. */
+.seed {
+    width: 17rem;
+}
+
+.likes {
+    display: block;
+    width: 12rem;
+    height: 2.4rem;
+}
+
+.reviews {
+    width: 6rem;
+}
+
+.pagination .page-link {
+    min-width: 2.75rem;
+}
