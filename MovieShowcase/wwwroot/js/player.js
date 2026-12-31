@@ -1,3 +1,5 @@
+import { createMusic } from './music.js';
+
 const width = 960;
 const height = 540;
 const transitionSeconds = 0.3;
@@ -27,6 +29,7 @@ export function createPlayer(container, trailer, title) {
     const words = overlay.getContext('2d');
     const videos = trailer.shots.map(shot => createVideo(shot.file));
     const ready = Promise.all(videos.map(loaded));
+    const music = createMusic(trailer.music, trailer.duration);
     let frameRequest = 0;
 
     let run = 0;
@@ -57,6 +60,7 @@ export function createPlayer(container, trailer, title) {
         }
 
         const mine = ++run;
+        music.unlock();
         setPlaying(true);
         await ready;
         await Promise.all(videos.map((video, index) => seek(video, trailer.shots[index].start)));
@@ -69,6 +73,8 @@ export function createPlayer(container, trailer, title) {
         const startedAt = performance.now();
         let active = -1;
         let activeFrom = 0;
+
+        music.start();
 
         function frame(now) {
             const time = Math.max(0, (now - startedAt) / 1000);
@@ -98,6 +104,7 @@ export function createPlayer(container, trailer, title) {
     function stop() {
         run++;
         cancelAnimationFrame(frameRequest);
+        music.stop();
         videos.forEach(video => video.pause());
         setPlaying(false);
         showPoster();
