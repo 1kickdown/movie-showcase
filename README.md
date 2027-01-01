@@ -4,6 +4,8 @@ A single-page "movie store" that shows an endless catalog of made-up movies, eac
 
 **Live demo:** https://movie-showcase-42u7.onrender.com
 
+**Demo video:** https://drive.google.com/file/d/1m7C1H_gUn7oZLJVaByNi7p5OE6nqI_TZ/view?usp=sharing
+
 The demo runs on a free server that goes to sleep when nobody visits it, so the first load can take about a minute.
 
 ## Features
